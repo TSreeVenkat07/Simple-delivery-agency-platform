@@ -1,0 +1,241 @@
+<!-- frontend/pages/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner Portal - Join Our Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        
+        .animate-slideInLeft {
+            animation: slideInLeft 1s ease-out forwards;
+        }
+        
+        .animate-bounce-custom {
+            animation: bounce 2s infinite;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-indigo-600">
+                    <i class="fas fa-motorcycle mr-2"></i>DeliveryPro
+                </div>
+                <div class="space-x-4">
+                    <a href="login.html" class="text-gray-700 hover:text-indigo-600 font-medium transition duration-300">Login</a>
+                    <a href="register.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-full transition duration-300">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center justify-center text-white pt-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="animate-fadeInUp opacity-0" style="animation-delay: 0.2s;">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    Become a <span class="text-yellow-300">Delivery Hero</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90">
+                    Join thousands of delivery partners earning flexible income while serving your community. 
+                    Fast onboarding, instant verification, and endless opportunities await.
+                </p>
+                <div class="space-x-4">
+                    <a href="register.html" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-8 py-4 rounded-full text-lg transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-rocket mr-2"></i>Start Your Journey
+                    </a>
+                    <a href="#features" class="inline-block bg-transparent border-2 border-white hover:bg-white hover:text-gray-900 text-white font-bold px-8 py-4 rounded-full text-lg transition duration-300">
+                        <i class="fas fa-info-circle mr-2"></i>Learn More
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Animated Arrow -->
+            <div class="mt-16 animate-bounce-custom">
+                <i class="fas fa-chevron-down text-3xl opacity-70"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center animate-fadeInUp opacity-0" style="animation-delay: 0.1s;">
+                    <div class="text-4xl font-bold text-indigo-600 mb-2">50K+</div>
+                    <div class="text-gray-600">Active Partners</div>
+                </div>
+                <div class="text-center animate-fadeInUp opacity-0" style="animation-delay: 0.2s;">
+                    <div class="text-4xl font-bold text-green-500 mb-2">₹25K</div>
+                    <div class="text-gray-600">Avg Monthly Earning</div>
+                </div>
+                <div class="text-center animate-fadeInUp opacity-0" style="animation-delay: 0.3s;">
+                    <div class="text-4xl font-bold text-blue-500 mb-2">24/7</div>
+                    <div class="text-gray-600">Support Available</div>
+                </div>
+                <div class="text-center animate-fadeInUp opacity-0" style="animation-delay: 0.4s;">
+                    <div class="text-4xl font-bold text-purple-500 mb-2">98%</div>
+                    <div class="text-gray-600">Partner Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose DeliveryPro?</h2>
+                <p class="text-xl text-gray-600">Experience the benefits that set us apart</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-clock text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Quick Onboarding</h3>
+                    <p class="text-gray-600">Get verified and start earning in less than 24 hours with our streamlined process</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover" style="animation-delay: 0.2s;">
+                    <div class="bg-gradient-to-r from-green-500 to-emerald-500 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-calendar-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Flexible Schedule</h3>
+                    <p class="text-gray-600">Work when you want, earn what you deserve. Complete freedom over your schedule</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover" style="animation-delay: 0.4s;">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Secure Platform</h3>
+                    <p class="text-gray-600">Your data and earnings are protected with bank-level security measures</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-4">Ready to Start Earning?</h2>
+            <p class="text-xl mb-8">Join our community of successful delivery partners today</p>
+            <a href="register.html" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-8 py-4 rounded-full text-lg transition duration-300 transform hover:scale-105">
+                <i class="fas fa-user-plus mr-2"></i>Register Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">DeliveryPro</h3>
+                    <p class="text-gray-400">Connecting partners with opportunities across the nation.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">How It Works</a></li>
+                        <li><a href="#" class="hover:text-white transition">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-400">support@deliverypro.com</p>
+                    <p class="text-gray-400">+91 98765 43210</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 DeliveryPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Trigger animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fadeInUp').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

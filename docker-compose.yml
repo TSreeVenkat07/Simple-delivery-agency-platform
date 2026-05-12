@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: delivery-partner-portal:latest
+    container_name: delivery_partner_portal_web
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - DB_HOST=db
+      - DB_USER=postgres
+      - DB_PASSWORD=VENKAT888
+      - DB_NAME=delivery_partner_portal
+      - DB_PORT=5432
+      - JWT_SECRET=your_jwt_secret_key_here
+      - FRONTEND_URL=http://localhost:3000
+    volumes:
+      - upload-data:/app/backend/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+
+  db:
+    image: postgres:15-alpine
+    container_name: delivery_partner_portal_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=VENKAT888
+      - POSTGRES_DB=delivery_partner_portal
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d delivery_partner_portal"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+volumes:
+  pg-data:
+  upload-data:

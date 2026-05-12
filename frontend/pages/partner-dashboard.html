@@ -1,0 +1,291 @@
+<!-- frontend/pages/partner-dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Dashboard - Delivery Partner Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .animate-slideInRight {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+        
+        .animate-fadeInScale {
+            animation: fadeInScale 0.6s ease-out forwards;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #4ade80 0%, #3b82f6 100%);
+            animation: progressGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes progressGlow {
+            0% { box-shadow: 0 0 5px rgba(74, 222, 128, 0.5); }
+            100% { box-shadow: 0 0 20px rgba(74, 222, 128, 0.8); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-lg border-b border-white/20">
+        <div class="px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-500 w-12 h-12 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-motorcycle text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Welcome Back!</h1>
+                        <p class="text-sm text-gray-600" id="welcomeMessage">Loading your dashboard...</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <button onclick="logout()" class="p-2 text-gray-600 hover:bg-white/50 rounded-xl transition-colors">
+                            <i class="fas fa-sign-out-alt text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div class="container mx-auto px-6 py-8">
+        <!-- Status Overview Card -->
+        <div id="partnerDashboardRoot" class="bg-white/70 backdrop-blur-md p-8 rounded-2xl border border-white/20 shadow-lg mb-8 animate-fadeInScale">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Application Status</h2>
+                    <p class="text-gray-600">Track your onboarding progress</p>
+                </div>
+                <div id="statusBadge" class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full font-semibold">
+                    In Progress
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray-700">Overall Progress</span>
+                    <span id="progressText" class="text-sm font-medium text-gray-700">65%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progressBar" class="progress-bar h-3 rounded-full" style="width: 65%"></div>
+                </div>
+            </div>
+            
+            <!-- Status Steps -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div id="stepCard1" class="flex items-center space-x-3 p-4 bg-green-50 rounded-lg">
+                    <div class="status-icon w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-check text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="status-title font-semibold text-green-800">Application Submitted</div>
+                        <div class="status-desc text-xs text-green-600">Completed</div>
+                    </div>
+                </div>
+                
+                <div id="stepCard2" class="flex items-center space-x-3 p-4 bg-blue-50 rounded-lg">
+                    <div class="status-icon w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-file-alt text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="status-title font-semibold text-blue-800">Documents Under Review</div>
+                        <div class="status-desc text-xs text-blue-600">In Progress</div>
+                    </div>
+                </div>
+                
+                <div id="stepCard3" class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg">
+                    <div class="status-icon w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-bold">3</span>
+                    </div>
+                    <div>
+                        <div class="status-title font-semibold text-gray-700">Verification</div>
+                        <div class="status-desc text-xs text-gray-500">Pending</div>
+                    </div>
+                </div>
+                
+                <div id="stepCard4" class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg">
+                    <div class="status-icon w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-bold">4</span>
+                    </div>
+                    <div>
+                        <div class="status-title font-semibold text-gray-700">Activation</div>
+                        <div class="status-desc text-xs text-gray-500">Pending</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div id="quickActionsContainer" class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 group animate-slideInRight">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-clipboard-list text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900">Complete Application</h3>
+                        <p class="text-sm text-gray-600">Finish your onboarding process</p>
+                    </div>
+                </div>
+                <button onclick="window.location.href='/onboarding'" class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white py-2 px-4 rounded-lg transition-all duration-300">
+                    Continue Application
+                </button>
+            </div>
+
+            <div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 group animate-slideInRight" style="animation-delay: 0.2s;">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-file-upload text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900">Upload Documents</h3>
+                        <p class="text-sm text-gray-600">Add or update required documents</p>
+                    </div>
+                </div>
+                <button onclick="showDocumentUpload()" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white py-2 px-4 rounded-lg transition-all duration-300">
+                    Upload Files
+                </button>
+            </div>
+
+            <div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 group animate-slideInRight" style="animation-delay: 0.4s;">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-gradient-to-r from-green-500 to-emerald-500 w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-headset text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900">Get Support</h3>
+                        <p class="text-sm text-gray-600">Contact our support team</p>
+                    </div>
+                </div>
+                <button onclick="showSupport()" class="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white py-2 px-4 rounded-lg transition-all duration-300">
+                    Contact Support
+                </button>
+            </div>
+        </div>
+
+        <!-- Information Cards -->
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Tips Card -->
+            <div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-lg">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-lightbulb mr-3 text-yellow-500"></i>
+                    Success Tips
+                </h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                        <span class="text-gray-700">Ensure all documents are clear and readable</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                        <span class="text-gray-700">Upload documents in high resolution</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                        <span class="text-gray-700">Respond promptly to admin queries</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                        <span class="text-gray-700">Keep your contact information updated</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Support Card -->
+            <div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-lg">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-phone mr-3 text-blue-500"></i>
+                    Need Help?
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-blue-100 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-phone text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Call Support</p>
+                            <p class="text-sm text-gray-600">+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-envelope text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Email Support</p>
+                            <p class="text-sm text-gray-600">support@deliverypro.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-purple-100 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-comments text-purple-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Live Chat</p>
+                            <p class="text-sm text-gray-600">Available 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/partner.js"></script>
+    <script>
+        // Load user info on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (user.email) {
+                document.getElementById('welcomeMessage').textContent = `Welcome back, ${user.email}!`;
+            }
+        });
+
+        function showDocumentUpload() {
+            alert('Document upload feature will be implemented. Redirecting to application form...');
+            window.location.href = '/onboarding';
+        }
+
+        function showSupport() {
+            alert('Support contact information is available in the support card below.');
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login';
+        }
+    </script>
+</body>
+</html>

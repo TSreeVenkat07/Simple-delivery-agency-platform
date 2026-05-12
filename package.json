@@ -1,0 +1,91 @@
+{
+  "name": "delivery-partner-portal-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for Delivery Partner Portal with modern animations and responsive design",
+  "main": "index.html",
+  "scripts": {
+    "start": "npm run server",
+    "server": "node backend/server.js",
+    "dev-frontend": "live-server ./frontend/pages --port=3001 --open=index.html --watch=./frontend/assets/**/*",
+    "build": "npm run build-css && npm run minify-js",
+    "build-css": "postcss ./frontend/assets/css/style.css -o ./frontend/assets/css/style.min.css",
+    "minify-js": "terser ./frontend/assets/js/*.js --compress --mangle --output ./frontend/assets/js/bundle.min.js",
+    "lint": "eslint ./frontend/assets/js/*.js",
+    "lint:fix": "eslint ./frontend/assets/js/*.js --fix",
+    "prettier": "prettier --write \"**/*.{html,css,js,json}\"",
+    "prettier:check": "prettier --check \"**/*.{html,css,js,json}\"",
+    "test": "echo \"Frontend tests will be added later\" && exit 0",
+    "validate-html": "html-validate ./frontend/pages/*.html",
+     "serve": "http-server ./frontend/pages -p 3000 -o",
+     "clean": "rm -rf ./frontend/assets/css/*.min.css ./frontend/assets/js/*.min.js",
+     "prod": "pm2-runtime start ecosystem.config.js --env production"
+   },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.5.0",
+    "animate.css": "^4.1.1",
+    "axios": "^1.6.0",
+    "bcrypt": "^5.1.1",
+    "chart.js": "^4.4.0",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.5.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^2.1.1",
+    "pg": "^8.11.3",
+    "pm2": "^5.3.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.16",
+    "cssnano": "^6.0.2",
+    "eslint": "^8.56.0",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.29.0",
+    "eslint-plugin-n": "^16.6.0",
+    "eslint-plugin-promise": "^6.1.0",
+    "html-validate": "^8.7.0",
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2",
+    "postcss": "^8.4.32",
+    "postcss-cli": "^11.0.0",
+    "prettier": "^3.1.0",
+    "tailwindcss": "^3.3.6",
+    "terser": "^5.26.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "Firefox ESR",
+    "not dead",
+    "not IE 11"
+  ],
+  "keywords": [
+    "delivery",
+    "partner",
+    "portal",
+    "frontend",
+    "responsive",
+    "tailwindcss",
+    "animations"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/delivery-partner-portal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/delivery-partner-portal/issues"
+  },
+  "homepage": "https://github.com/yourusername/delivery-partner-portal#readme"
+}
